@@ -1,187 +1,119 @@
 import Link from 'next/link'
 import styled from 'styled-components'
 import posts from '../data/list.json'
-import { useState } from 'react'
+
+const localAvatars = [
+  '/images/Screenshot1.png',
+  '/images/Screenshot2.png',
+  '/images/Screenshot3.png',
+  '/images/Screenshot4.png',
+  '/images/Screenshot5.png',
+  '/images/Screenshot6.png',
+]
+
+function getLocalAvatar(index) {
+  return localAvatars[index % localAvatars.length]
+}
 
 const Tabs = styled.div`
-  padding: 0.75rem;
+  padding: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.05)'};
-  border-radius: 0.75rem;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   
   a {
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  
-  a:link,
-  a:visited {
-    text-decoration: none;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: ${({ theme }) => theme.color};
   }
 
   a:hover {
-    background: ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.15)'};
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.1)'};
+    background: ${({ theme }) => theme.navHoverBg};
+    color: ${({ theme }) => theme.linkColor};
+    text-decoration: none;
   }
 
   .active {
-    background: ${({ theme }) => theme.tabActiveBgColor || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'};
+    background: ${({ theme }) => theme.tabActiveBgColor};
     color: white !important;
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-    
-    &:visited {
-      color: white;
-    }
-    
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
-    }
+  }
+  
+  .active:hover {
+    color: white !important;
   }
 `
 
 const Item = styled.div`
-  margin: 0;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  padding: 12px;
   
-  &:hover {
-    background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.05)'};
-    transform: translateX(4px);
-  }
-  
-  &::before {
-    display: block;
-    content: '';
-    background: ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
-    height: 1px;
-    margin: 0 -1rem 1rem -1rem;
-    background: linear-gradient(90deg, transparent, ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.2)'}, transparent);
-  }
-  
-  &:first-child::before {
-    display: none;
+  & + & {
+    border-top: 1px solid ${({ theme }) => theme.borderColor};
   }
   
   .item {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   img {
-    border-radius: 0.5rem;
-    align-self: flex-start;
-    width: 48px;
-    height: 48px;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
     object-fit: cover;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.15)'};
-    
-    &:hover {
-      transform: scale(1.1);
-      box-shadow: 0 4px 12px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.2)'};
-    }
+    flex-shrink: 0;
   }
 
   .info {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
     
     .title {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 14px;
       line-height: 1.4;
-      transition: all 0.2s ease;
-      
-      &:hover {
-        color: ${({ theme }) => theme.linkHoverColor || '#5a67d8'};
-      }
+      margin-bottom: 4px;
     }
 
     .meta {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 12px;
       flex-wrap: wrap;
+      font-size: 12px;
+      color: ${({ theme }) => theme.color};
+      opacity: 0.7;
     }
 
     .tag {
-      font-size: 0.8rem;
-      background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.15)'};
-      padding: 0.3rem 0.75rem;
-      border-radius: 0.4rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      
-      &:hover {
-        background: ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.25)'};
-      }
-      
-      a {
-        color: ${({ theme }) => theme.linkColor || '#667eea'};
-      }
-    }
-
-    .author {
-      font-size: 0.85rem;
-      color: ${({ theme }) => theme.color || '#444'};
-      
-      a {
-        font-weight: 600;
-        color: ${({ theme }) => theme.linkColor || '#667eea'};
-        text-decoration: none;
-        word-break: break-word;
-        transition: all 0.2s ease;
-        
-        &:hover {
-          color: ${({ theme }) => theme.linkHoverColor || '#5a67d8'};
-        }
-      }
+      background: ${({ theme }) => theme.tagBgColor};
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
     }
   }
 
   .comment_count {
     margin-left: auto;
+    flex-shrink: 0;
     
     a {
-      border-radius: 0.75rem;
-      background: ${({ theme }) => theme.countBgColor || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'};
-      padding: 0.35rem 0.85rem;
+      border-radius: 12px;
+      background: ${({ theme }) => theme.countBgColor};
+      padding: 2px 10px;
       color: white;
-      font-weight: 600;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.5rem;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-      
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-      }
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 24px;
+      text-align: center;
+      display: inline-block;
     }
-
-    a:visited {
-      background: ${({ theme }) => theme.countBgColor || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'};
-      color: white;
+    
+    a:hover {
+      text-decoration: none;
+      opacity: 0.9;
     }
   }
 `
@@ -203,15 +135,9 @@ const TabsBar = ({ current }) => {
 
   return (
     <Tabs>
-      {tabs.map((t, index) => (
+      {tabs.map((t) => (
         <Link key={t.id} href="/n/[id]" as={`/n/${t.id}`}>
-          <a 
-            className={current === t.id ? 'active' : ''}
-            style={{ 
-              animationDelay: `${index * 0.03}s`,
-              animation: 'fadeInUp 0.5s ease-out both'
-            }}
-          >
+          <a className={current === t.id ? 'active' : ''}>
             {t.name}
           </a>
         </Link>
@@ -220,42 +146,42 @@ const TabsBar = ({ current }) => {
   )
 }
 
-export default function Home({ posts, current }) {
+export default function Home({ posts: postList, current }) {
   return (
-    <div className="card fade-in-up">
+    <div className="card">
       <TabsBar current={current} />
-      {posts.map((p, index) => (
-        <Item 
-          key={p.title_id}
-          style={{ 
-            animationDelay: `${index * 0.05}s`,
-            animation: 'fadeInUp 0.5s ease-out both'
-          }}
-        >
+      {postList && postList.map((p, index) => (
+        <Item key={p.title_id || p.id || index}>
           <div className="item">
-            <img alt={p.author} src={p.avatar_url} />
+            <img alt={p.author || 'avatar'} src={getLocalAvatar(index)} />
             <div className="info">
               <Link href="/t/[id]" as={`/t/${p.id}`}>
                 <a className="title">{p.title}</a>
               </Link>
               <div className="meta">
-                <span className="tag">
-                  <Link href="/go/[id]" as={p.node_id}>
-                    <a>{p.node_name}</a>
-                  </Link>
-                </span>
-                <span className="author">
-                  <Link href="/member/[id]" as={`/member/${p.author}`}>
-                    <a>{p.author}</a>
-                  </Link>
-                </span>
+                {p.node_name && (
+                  <span className="tag">
+                    <Link href="/go/[id]" as={p.node_id}>
+                      <a>{p.node_name}</a>
+                    </Link>
+                  </span>
+                )}
+                {p.author && (
+                  <span className="author">
+                    <Link href="/member/[id]" as={`/member/${p.author}`}>
+                      <a>{p.author}</a>
+                    </Link>
+                  </span>
+                )}
               </div>
             </div>
-            <div className="comment_count">
-              <Link href="/t/[id]" as={`/t/${p.title_id}`}>
-                <a>{p.comment_count}</a>
-              </Link>
-            </div>
+            {p.comment_count !== undefined && (
+              <div className="comment_count">
+                <Link href="/t/[id]" as={`/t/${p.title_id || p.id}`}>
+                  <a>{p.comment_count}</a>
+                </Link>
+              </div>
+            )}
           </div>
         </Item>
       ))}
@@ -264,5 +190,5 @@ export default function Home({ posts, current }) {
 }
 
 export async function getServerSideProps() {
-  return { props: { posts: posts['all'] } }
+  return { props: { posts: posts['all'] || [] } }
 }

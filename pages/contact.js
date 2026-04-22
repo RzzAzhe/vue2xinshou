@@ -3,39 +3,35 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 const Container = styled.div`
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
-  
-  @media (max-width: 768px) {
-    padding: 1rem;
-  }
+  padding: 24px;
 `
 
 const PageHeader = styled.div`
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.linkColor};
   }
   
   p {
-    font-size: 1.1rem;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.8;
+    font-size: 14px;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.7;
+    margin: 0;
   }
 `
 
 const ContentWrapper = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: 24px;
   
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
@@ -44,52 +40,46 @@ const ContentWrapper = styled.div`
 
 const Section = styled.div`
   h2 {
-    font-size: 1.3rem;
-    margin-bottom: 1.5rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: ${({ theme }) => theme.linkColor};
+    margin-top: 0;
   }
 `
 
 const ContactForm = styled.form`
-  background: ${({ theme }) => theme.cardBgColor || 'rgba(255, 255, 255, 0.9)'};
-  border-radius: 1rem;
-  padding: 2rem;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.1)'};
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
+  padding: 24px;
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  border-radius: 4px;
 `
 
 const FormGroup = styled.div`
-  margin-bottom: 1.5rem;
+  margin-bottom: 16px;
   
   label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: ${({ theme }) => theme.color || '#333'};
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: ${({ theme }) => theme.color};
   }
   
   input, textarea {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    border: 2px solid ${({ theme }) => theme.borderColor || 'rgba(0, 0, 0, 0.1)'};
-    background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.05)'};
-    color: ${({ theme }) => theme.color || '#333'};
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid ${({ theme }) => theme.borderColor};
+    background: ${({ theme }) => theme.cardBgColor};
+    color: ${({ theme }) => theme.color};
+    font-size: 14px;
     outline: none;
     
     &:focus {
-      border-color: ${({ theme }) => theme.linkColor || '#667eea'};
-      box-shadow: 0 0 0 3px ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.2)'};
+      border-color: ${({ theme }) => theme.linkColor};
     }
   }
   
   textarea {
-    min-height: 120px;
+    min-height: 100px;
     resize: vertical;
     font-family: inherit;
   }
@@ -97,44 +87,37 @@ const FormGroup = styled.div`
 
 const SubmitButton = styled.button`
   width: 100%;
-  padding: 0.875rem 2rem;
-  background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+  padding: 10px 16px;
+  background: ${({ theme }) => theme.countBgColor};
   color: white;
   border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 4px;
+  font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
   
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    opacity: 0.9;
   }
   
   &:disabled {
     opacity: 0.7;
     cursor: not-allowed;
-    transform: none;
   }
 `
 
 const ContactInfo = styled.div`
-  background: ${({ theme }) => theme.cardBgColor || 'rgba(255, 255, 255, 0.9)'};
-  border-radius: 1rem;
-  padding: 2rem;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.1)'};
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
+  padding: 24px;
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  border-radius: 4px;
 `
 
 const InfoItem = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid ${({ theme }) => theme.borderColor || 'rgba(0, 0, 0, 0.05)'};
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   
   &:last-child {
     margin-bottom: 0;
@@ -143,14 +126,14 @@ const InfoItem = styled.div`
   }
   
   .icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 0.75rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    background: ${({ theme }) => theme.tagBgColor};
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 16px;
     flex-shrink: 0;
   }
   
@@ -158,91 +141,65 @@ const InfoItem = styled.div`
     flex: 1;
     
     h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.3rem;
-      color: ${({ theme }) => theme.color || '#333'};
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: ${({ theme }) => theme.color};
+      margin-top: 0;
     }
     
     p, a {
-      font-size: 0.95rem;
-      color: ${({ theme }) => theme.color || '#666'};
-      opacity: 0.85;
+      font-size: 13px;
+      color: ${({ theme }) => theme.color};
+      opacity: 0.8;
       line-height: 1.5;
+      margin: 0;
     }
     
     a {
-      color: ${({ theme }) => theme.linkColor || '#667eea'};
+      color: ${({ theme }) => theme.linkColor};
       opacity: 1;
-      
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-`
-
-const SocialLinks = styled.div`
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-  
-  a {
-    width: 40px;
-    height: 40px;
-    border-radius: 0.5rem;
-    background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.1)'};
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-    
-    &:hover {
-      background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-      transform: translateY(-3px);
-      color: white;
     }
   }
 `
 
 const SuccessMessage = styled.div`
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
+  padding: 16px;
   text-align: center;
-  margin-top: 1.5rem;
+  margin-top: 16px;
+  background: ${({ theme }) => theme.tagBgColor};
+  border-radius: 4px;
   
   h3 {
-    color: #10b981;
-    margin-bottom: 0.5rem;
+    color: ${({ theme }) => theme.linkColor};
+    margin-bottom: 4px;
+    margin-top: 0;
+    font-size: 14px;
   }
   
   p {
-    color: ${({ theme }) => theme.color || '#666'};
+    color: ${({ theme }) => theme.color};
     opacity: 0.8;
+    font-size: 13px;
+    margin: 0;
   }
 `
 
 const BackButton = styled.div`
-  margin-top: 3rem;
+  margin-top: 32px;
   text-align: center;
   
   a {
     display: inline-block;
-    padding: 0.75rem 2rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+    padding: 8px 24px;
+    background: ${({ theme }) => theme.countBgColor};
     color: white;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-      color: white;
-    }
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  a:hover {
+    text-decoration: none;
+    opacity: 0.9;
   }
 `
 
@@ -275,7 +232,7 @@ export default function Contact() {
   }
   
   return (
-    <div className="card fade-in-up">
+    <div className="card">
       <Container>
         <PageHeader>
           <h1>联系我们</h1>
@@ -284,7 +241,7 @@ export default function Contact() {
         
         <ContentWrapper>
           <Section>
-            <h2>📝 发送消息</h2>
+            <h2>发送消息</h2>
             <ContactForm onSubmit={handleSubmit}>
               <FormGroup>
                 <label>姓名</label>
@@ -339,7 +296,7 @@ export default function Contact() {
               
               {isSubmitted && (
                 <SuccessMessage>
-                  <h3>🎉 消息已发送！</h3>
+                  <h3>消息已发送！</h3>
                   <p>感谢您的留言，我们会尽快回复您。</p>
                 </SuccessMessage>
               )}
@@ -347,7 +304,7 @@ export default function Contact() {
           </Section>
           
           <Section>
-            <h2>📞 联系方式</h2>
+            <h2>联系方式</h2>
             <ContactInfo>
               <InfoItem>
                 <div className="icon">📧</div>
@@ -373,20 +330,6 @@ export default function Contact() {
                   <h3>办公地址</h3>
                   <p>北京市朝阳区科技园区</p>
                   <p>创新大厦 A 座 2088 室</p>
-                </div>
-              </InfoItem>
-              
-              <InfoItem>
-                <div className="icon">🌐</div>
-                <div className="content">
-                  <h3>关注我们</h3>
-                  <p>通过社交媒体获取最新动态</p>
-                  <SocialLinks>
-                    <a href="#" title="GitHub">🐙</a>
-                    <a href="#" title="Twitter">🐦</a>
-                    <a href="#" title="微博">📱</a>
-                    <a href="#" title="知乎">💡</a>
-                  </SocialLinks>
                 </div>
               </InfoItem>
             </ContactInfo>

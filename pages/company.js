@@ -2,91 +2,72 @@ import styled from 'styled-components'
 import Link from 'next/link'
 
 const Container = styled.div`
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
-  
-  @media (max-width: 768px) {
-    padding: 1rem;
-  }
+  padding: 24px;
 `
 
 const PageHeader = styled.div`
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.linkColor};
   }
   
   p {
-    font-size: 1.1rem;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.8;
+    font-size: 14px;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.7;
+    margin: 0;
   }
 `
 
 const HeroSection = styled.div`
-  background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || 'rgba(102, 126, 234, 0.1)'}, ${({ theme }) => theme.logoGradientColor || 'rgba(118, 75, 162, 0.1)'});
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  margin-bottom: 2.5rem;
-  text-align: center;
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
+  padding: 24px;
+  margin-bottom: 32px;
+  background: ${({ theme }) => theme.tagBgColor};
+  border-radius: 4px;
   
   h2 {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: ${({ theme }) => theme.linkColor};
+    margin-top: 0;
   }
   
   p {
-    font-size: 1.1rem;
+    font-size: 14px;
     line-height: 1.8;
-    color: ${({ theme }) => theme.color || '#444'};
-    opacity: 0.9;
+    color: ${({ theme }) => theme.color};
+    margin: 0;
   }
 `
 
 const Section = styled.div`
-  margin-bottom: 2.5rem;
+  margin-bottom: 32px;
   
   h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.3)'};
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: ${({ theme }) => theme.linkColor};
+    padding-bottom: 8px;
+    border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   }
 `
 
 const Timeline = styled.div`
-  position: relative;
-  padding-left: 2rem;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(180deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    border-radius: 2px;
-  }
+  padding-left: 24px;
+  border-left: 2px solid ${({ theme }) => theme.borderColor};
 `
 
 const TimelineItem = styled.div`
   position: relative;
-  padding-bottom: 2rem;
+  padding-bottom: 24px;
   
   &:last-child {
     padding-bottom: 0;
@@ -95,112 +76,100 @@ const TimelineItem = styled.div`
   &::before {
     content: '';
     position: absolute;
-    left: -2.5rem;
-    top: 0.3rem;
-    width: 12px;
-    height: 12px;
+    left: -28px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: ${({ theme }) => theme.linkColor || '#667eea'};
-    border: 3px solid ${({ theme }) => theme.cardBgColor || '#fff'};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.linkColor || '#667eea'};
+    background: ${({ theme }) => theme.linkColor};
+    border: 2px solid ${({ theme }) => theme.cardBgColor};
   }
   
   .year {
-    font-size: 0.9rem;
+    font-size: 13px;
     font-weight: 600;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
-    margin-bottom: 0.3rem;
+    color: ${({ theme }) => theme.linkColor};
+    margin-bottom: 4px;
   }
   
   .title {
-    font-size: 1.1rem;
+    font-size: 15px;
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: ${({ theme }) => theme.color || '#333'};
+    margin-bottom: 4px;
+    color: ${({ theme }) => theme.color};
   }
   
   .description {
-    font-size: 0.95rem;
+    font-size: 13px;
     line-height: 1.6;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.85;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.8;
   }
 `
 
 const Team = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
 `
 
 const TeamMember = styled.div`
-  background: ${({ theme }) => theme.cardBgColor || 'rgba(255, 255, 255, 0.9)'};
-  border-radius: 1rem;
-  padding: 1.5rem;
+  padding: 16px;
   text-align: center;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.1)'};
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 30px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.15)'};
-  }
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  border-radius: 4px;
   
   .avatar {
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    margin: 0 auto 1rem;
+    background: ${({ theme }) => theme.countBgColor};
+    margin: 0 auto 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 20px;
     color: white;
     font-weight: 600;
   }
   
   .name {
-    font-size: 1.1rem;
+    font-size: 14px;
     font-weight: 600;
-    margin-bottom: 0.3rem;
-    color: ${({ theme }) => theme.color || '#333'};
+    margin-bottom: 4px;
+    color: ${({ theme }) => theme.color};
   }
   
   .role {
-    font-size: 0.9rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
-    margin-bottom: 0.5rem;
+    font-size: 12px;
+    color: ${({ theme }) => theme.linkColor};
+    margin-bottom: 4px;
   }
   
   .bio {
-    font-size: 0.85rem;
+    font-size: 12px;
     line-height: 1.5;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.8;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.7;
   }
 `
 
 const BackButton = styled.div`
-  margin-top: 3rem;
+  margin-top: 32px;
   text-align: center;
   
   a {
     display: inline-block;
-    padding: 0.75rem 2rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+    padding: 8px 24px;
+    background: ${({ theme }) => theme.countBgColor};
     color: white;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-      color: white;
-    }
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  a:hover {
+    text-decoration: none;
+    opacity: 0.9;
   }
 `
 
@@ -261,7 +230,7 @@ export default function Company() {
   ]
   
   return (
-    <div className="card fade-in-up">
+    <div className="card">
       <Container>
         <PageHeader>
           <h1>公司介绍</h1>
@@ -277,7 +246,7 @@ export default function Company() {
         </HeroSection>
         
         <Section>
-          <h2>📅 发展历程</h2>
+          <h2>发展历程</h2>
           <Timeline>
             {milestones.map((item, index) => (
               <TimelineItem key={index}>
@@ -290,7 +259,7 @@ export default function Company() {
         </Section>
         
         <Section>
-          <h2>👥 核心团队</h2>
+          <h2>核心团队</h2>
           <Team>
             {teamMembers.map((member, index) => (
               <TeamMember key={index}>

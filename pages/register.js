@@ -3,232 +3,167 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 const Container = styled.div`
-  max-width: 500px;
-  margin: 3rem auto;
-  padding: 0 1rem;
+  max-width: 450px;
+  margin: 32px auto;
+  padding: 0 16px;
 `
 
 const RegisterCard = styled.div`
-  background: ${({ theme }) => theme.cardBgColor || 'rgba(255, 255, 255, 0.9)'};
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  box-shadow: 0 8px 40px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.15)'};
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
-  backdrop-filter: blur(10px);
-  animation: fadeInUp 0.5s ease-out;
+  padding: 32px;
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  border-radius: 4px;
 `
 
 const Header = styled.div`
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 24px;
   
   h1 {
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.linkColor};
+    margin-top: 0;
   }
   
   p {
-    color: ${({ theme }) => theme.color || '#666'};
+    font-size: 13px;
+    color: ${({ theme }) => theme.color};
     opacity: 0.7;
-    font-size: 0.95rem;
+    margin: 0;
   }
 `
 
 const Form = styled.form`
-  margin-bottom: 1.5rem;
+  margin-bottom: 16px;
 `
 
 const FormGroup = styled.div`
-  margin-bottom: 1.25rem;
-  position: relative;
+  margin-bottom: 16px;
   
   label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    font-size: 0.95rem;
-    color: ${({ theme }) => theme.color || '#333'};
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: ${({ theme }) => theme.color};
   }
   
   input {
     width: 100%;
-    padding: 0.875rem 1.25rem;
-    border-radius: 0.75rem;
-    border: 2px solid ${({ theme }) => theme.borderColor || 'rgba(0, 0, 0, 0.1)'};
-    background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.05)'};
-    color: ${({ theme }) => theme.color || '#333'};
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid ${({ theme }) => theme.borderColor};
+    background: ${({ theme }) => theme.cardBgColor};
+    color: ${({ theme }) => theme.color};
+    font-size: 14px;
     outline: none;
     
     &:focus {
-      border-color: ${({ theme }) => theme.linkColor || '#667eea'};
-      box-shadow: 0 0 0 4px ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.15)'};
+      border-color: ${({ theme }) => theme.linkColor};
     }
     
     &::placeholder {
-      color: ${({ theme }) => theme.color || '#999'};
+      color: ${({ theme }) => theme.color};
       opacity: 0.5;
     }
   }
 `
 
+const PasswordHint = styled.p`
+  font-size: 11px;
+  color: ${({ theme }) => theme.color};
+  opacity: 0.6;
+  margin-top: 4px;
+  margin-bottom: 0;
+`
+
 const SubmitButton = styled.button`
   width: 100%;
-  padding: 1rem 2rem;
-  background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+  padding: 10px 16px;
+  background: ${({ theme }) => theme.countBgColor};
   color: white;
   border: none;
-  border-radius: 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 600;
+  border-radius: 4px;
+  font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  margin-top: 0.5rem;
   
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
-  }
-  
-  &:active {
-    transform: translateY(0);
+    opacity: 0.9;
   }
   
   &:disabled {
     opacity: 0.7;
     cursor: not-allowed;
-    transform: none;
   }
 `
 
-const Divider = styled.div`
-  display: flex;
-  align-items: center;
-  margin: 1.5rem 0;
+const Terms = styled.div`
+  margin-bottom: 16px;
+  font-size: 12px;
   
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: ${({ theme }) => theme.borderColor || 'rgba(0, 0, 0, 0.1)'};
-  }
-  
-  span {
-    padding: 0 1rem;
-    font-size: 0.85rem;
-    color: ${({ theme }) => theme.color || '#999'};
-  }
-`
-
-const SocialLogin = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-`
-
-const SocialButton = styled.button`
-  padding: 0.75rem;
-  border-radius: 0.75rem;
-  border: 2px solid ${({ theme }) => theme.borderColor || 'rgba(0, 0, 0, 0.1)'};
-  background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.05)'};
-  font-size: 1.3rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    border-color: ${({ theme }) => theme.linkColor || '#667eea'};
-    background: ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.1)'};
-    transform: translateY(-2px);
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    color: ${({ theme }) => theme.color};
+    line-height: 1.5;
+    
+    input {
+      margin-top: 2px;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      accent-color: ${({ theme }) => theme.accentColor};
+      flex-shrink: 0;
+    }
+    
+    a {
+      color: ${({ theme }) => theme.linkColor};
+    }
   }
 `
 
 const Footer = styled.div`
   text-align: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid ${({ theme }) => theme.borderColor};
   
   p {
-    color: ${({ theme }) => theme.color || '#666'};
+    font-size: 13px;
+    color: ${({ theme }) => theme.color};
     opacity: 0.7;
-    font-size: 0.9rem;
+    margin: 0;
     
     a {
-      color: ${({ theme }) => theme.linkColor || '#667eea'};
-      font-weight: 600;
-      margin-left: 0.25rem;
-      
-      &:hover {
-        text-decoration: underline;
-      }
+      color: ${({ theme }) => theme.linkColor};
+      margin-left: 4px;
+      font-weight: 500;
     }
   }
-`
-
-const Terms = styled.div`
-  margin-bottom: 1.5rem;
-  font-size: 0.85rem;
-  
-  label {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    cursor: pointer;
-    color: ${({ theme }) => theme.color || '#666'};
-    line-height: 1.5;
-    
-    input {
-      margin-top: 0.15rem;
-      width: 1.1rem;
-      height: 1.1rem;
-      cursor: pointer;
-      accent-color: ${({ theme }) => theme.accentColor || '#667eea'};
-      flex-shrink: 0;
-    }
-    
-    a {
-      color: ${({ theme }) => theme.linkColor || '#667eea'};
-      
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-`
-
-const PasswordHint = styled.p`
-  font-size: 0.8rem;
-  color: ${({ theme }) => theme.color || '#999'};
-  margin-top: 0.4rem;
-  opacity: 0.7;
 `
 
 const BackButton = styled.div`
-  margin-top: 2rem;
+  margin-top: 24px;
   text-align: center;
   
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    color: ${({ theme }) => theme.color || '#666'};
+    gap: 4px;
+    color: ${({ theme }) => theme.color};
     opacity: 0.7;
-    font-size: 0.95rem;
-    transition: all 0.2s ease;
+    font-size: 13px;
     
     &:hover {
       opacity: 1;
-      color: ${({ theme }) => theme.linkColor || '#667eea'};
+      color: ${({ theme }) => theme.linkColor};
+      text-decoration: none;
     }
     
     &::before {
       content: '←';
-      font-size: 1.1rem;
+      font-size: 14px;
     }
   }
 `
@@ -273,7 +208,7 @@ export default function Register() {
   
   return (
     <Container>
-      <RegisterCard className="fade-in-up">
+      <RegisterCard className="card">
         <Header>
           <h1>创建账户</h1>
           <p>加入 V2EX 社区，开启您的创意之旅</p>
@@ -345,16 +280,6 @@ export default function Register() {
             {isSubmitting ? '注册中...' : '立即注册'}
           </SubmitButton>
         </Form>
-        
-        <Divider>
-          <span>或者使用以下方式注册</span>
-        </Divider>
-        
-        <SocialLogin>
-          <SocialButton type="button">🐙</SocialButton>
-          <SocialButton type="button">🐦</SocialButton>
-          <SocialButton type="button">📱</SocialButton>
-        </SocialLogin>
         
         <Footer>
           <p>
