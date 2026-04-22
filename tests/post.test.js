@@ -1,4 +1,4 @@
-import { getPost, sum } from '../lib/post'
+import { getPost } from '../lib/post'
 
 test('get post from https://v2ex/com/t/678748?p=1 ', async () => {
   const post = await getPost(678748, 1)
