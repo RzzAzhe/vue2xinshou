@@ -5,7 +5,6 @@ import Router from 'next/router'
 import NProgress from 'nprogress'
 import { useState, useEffect } from 'react'
 import { ThemeProvider } from 'styled-components'
-import ReactGA from 'react-ga'
 import Head from 'next/head'
 
 Router.events.on('routeChangeStart', () => {
@@ -21,51 +20,45 @@ Router.events.on('routeChangeError', () => {
 })
 
 const blackTheme = {
-  logoColor: '#667eea',
-  logoGradientColor: '#764ba2',
-  color: '#e2e8f0',
-  bgColor: '#0f172a',
-  bgGradient: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-  cardBgColor: 'rgba(30, 41, 59, 0.8)',
-  navBgColor: 'rgba(15, 23, 42, 0.95)',
-  tagBgColor: 'rgba(99, 102, 241, 0.2)',
-  countBgColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-  tabBgColor: 'rgba(99, 102, 241, 0.3)',
-  tabActiveBgColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-  linkColor: '#818cf8',
-  linkHoverColor: '#a5b4fc',
-  borderColor: 'rgba(255, 255, 255, 0.1)',
-  shadowColor: 'rgba(0, 0, 0, 0.3)',
-  navHoverBg: 'rgba(99, 102, 241, 0.2)',
-  accentColor: '#667eea',
+  logoColor: '#60a5fa',
+  color: '#e5e7eb',
+  bgColor: '#111827',
+  cardBgColor: '#1f2937',
+  navBgColor: '#1f2937',
+  tagBgColor: '#374151',
+  countBgColor: '#3b82f6',
+  tabActiveBgColor: '#3b82f6',
+  linkColor: '#60a5fa',
+  linkHoverColor: '#93c5fd',
+  borderColor: '#374151',
+  shadowColor: 'rgba(0, 0, 0, 0.1)',
+  navHoverBg: '#374151',
+  accentColor: '#3b82f6',
   themeToggleColor: '#9ca3af',
-  scrollbarTrack: 'rgba(255, 255, 255, 0.05)',
-  scrollbarThumb: 'rgba(99, 102, 241, 0.5)',
-  scrollbarThumbHover: 'rgba(99, 102, 241, 0.7)',
+  scrollbarTrack: '#1f2937',
+  scrollbarThumb: '#4b5563',
+  scrollbarThumbHover: '#6b7280',
 }
 
 const whiteTheme = {
-  logoColor: '#4f46e5',
-  logoGradientColor: '#7c3aed',
-  color: '#1e293b',
-  bgColor: '#f8fafc',
-  bgGradient: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-  cardBgColor: 'rgba(255, 255, 255, 0.9)',
-  navBgColor: 'rgba(255, 255, 255, 0.95)',
-  tagBgColor: 'rgba(99, 102, 241, 0.1)',
-  countBgColor: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-  tabBgColor: 'rgba(99, 102, 241, 0.15)',
-  tabActiveBgColor: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-  linkColor: '#4f46e5',
-  linkHoverColor: '#6366f1',
-  borderColor: 'rgba(0, 0, 0, 0.1)',
-  shadowColor: 'rgba(0, 0, 0, 0.1)',
-  navHoverBg: 'rgba(99, 102, 241, 0.1)',
-  accentColor: '#4f46e5',
+  logoColor: '#3b82f6',
+  color: '#1f2937',
+  bgColor: '#ffffff',
+  cardBgColor: '#ffffff',
+  navBgColor: '#f9fafb',
+  tagBgColor: '#f3f4f6',
+  countBgColor: '#3b82f6',
+  tabActiveBgColor: '#3b82f6',
+  linkColor: '#3b82f6',
+  linkHoverColor: '#2563eb',
+  borderColor: '#e5e7eb',
+  shadowColor: 'rgba(0, 0, 0, 0.05)',
+  navHoverBg: '#e5e7eb',
+  accentColor: '#3b82f6',
   themeToggleColor: '#6b7280',
-  scrollbarTrack: 'rgba(0, 0, 0, 0.05)',
-  scrollbarThumb: 'rgba(79, 70, 229, 0.4)',
-  scrollbarThumbHover: 'rgba(79, 70, 229, 0.6)',
+  scrollbarTrack: '#f1f5f9',
+  scrollbarThumb: '#cbd5e1',
+  scrollbarThumbHover: '#94a3b8',
 }
 
 export default function MyApp({ Component, pageProps }) {
@@ -73,18 +66,13 @@ export default function MyApp({ Component, pageProps }) {
   const [isDark, setIsDark] = useState(true)
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme')
-    const isWhite = savedTheme === 'white'
-    setTheme(isWhite ? whiteTheme : blackTheme)
-    setIsDark(!isWhite)
-    
-    if (typeof window !== 'undefined') {
-      if (!window.GA_INITIALIZED) {
-        ReactGA.initialize('UA-168042043-1')
-        window.GA_INITIALIZED = true
-      }
-      ReactGA.set({ page: window.location.pathname })
-      ReactGA.pageview(window.location.pathname)
+    try {
+      const savedTheme = localStorage.getItem('theme')
+      const isWhite = savedTheme === 'white'
+      setTheme(isWhite ? whiteTheme : blackTheme)
+      setIsDark(!isWhite)
+    } catch (e) {
+      console.log('localStorage not available')
     }
   }, [])
 
@@ -92,11 +80,15 @@ export default function MyApp({ Component, pageProps }) {
     if (e.target.checked) {
       setTheme(blackTheme)
       setIsDark(true)
-      localStorage.setItem('theme', 'black')
+      try {
+        localStorage.setItem('theme', 'black')
+      } catch (e) {}
     } else {
       setTheme(whiteTheme)
       setIsDark(false)
-      localStorage.setItem('theme', 'white')
+      try {
+        localStorage.setItem('theme', 'white')
+      } catch (e) {}
     }
   }
 
@@ -115,14 +107,17 @@ export default function MyApp({ Component, pageProps }) {
               </Link>
             </div>
             <div className="menu">
+              <Link href="/">
+                <a>首页</a>
+              </Link>
               <Link href="/about">
-                <a>关于我们</a>
+                <a>关于</a>
               </Link>
               <Link href="/company">
-                <a>公司介绍</a>
+                <a>公司</a>
               </Link>
               <Link href="/contact">
-                <a>联系我们</a>
+                <a>联系</a>
               </Link>
               <span className="theme">
                 <label>
@@ -131,7 +126,7 @@ export default function MyApp({ Component, pageProps }) {
                     type="checkbox"
                     checked={isDark}
                   />
-                  暗黑模式
+                  暗黑
                 </label>
               </span>
               <Link href="/login">
@@ -148,17 +143,8 @@ export default function MyApp({ Component, pageProps }) {
           <footer className="footer">
             <div className="info">
               本项目为开源项目
-              <iframe
-                src="https://ghbtns.com/github-btn.html?user=sedgwickz&repo=new_v2ex&type=star&count=true&v=2"
-                frameBorder="0"
-                scrolling="0"
-                width="150"
-                height="20"
-                title="GitHub"
-              ></iframe>
             </div>
-            <br />
-            如果对你有帮助，请给一个star⭐️，Thank you！😊
+            <p>如果对你有帮助，请给一个star⭐️，Thank you！😊</p>
           </footer>
         </div>
       </ThemeProvider>

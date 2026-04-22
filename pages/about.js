@@ -4,145 +4,121 @@ import Link from 'next/link'
 const Container = styled.div`
   max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
-  
-  @media (max-width: 768px) {
-    padding: 1rem;
-  }
+  padding: 24px;
 `
 
 const PageHeader = styled.div`
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
   
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.linkColor};
   }
   
   p {
-    font-size: 1.1rem;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.8;
+    font-size: 14px;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.7;
+    margin: 0;
   }
 `
 
 const Section = styled.div`
-  margin-bottom: 2.5rem;
+  margin-bottom: 32px;
   
   h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: ${({ theme }) => theme.linkColor};
   }
   
   p {
     line-height: 1.8;
-    color: ${({ theme }) => theme.color || '#444'};
+    color: ${({ theme }) => theme.color};
+    margin: 0;
   }
 `
 
 const Features = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 `
 
 const FeatureCard = styled.div`
-  background: ${({ theme }) => theme.cardBgColor || 'rgba(255, 255, 255, 0.9)'};
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.1)'};
-  border: 1px solid ${({ theme }) => theme.borderColor || 'rgba(255, 255, 255, 0.1)'};
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 30px ${({ theme }) => theme.shadowColor || 'rgba(0, 0, 0, 0.15)'};
-  }
+  padding: 16px;
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  border-radius: 4px;
   
   h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.75rem;
-    color: ${({ theme }) => theme.linkColor || '#667eea'};
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.linkColor};
+    margin-top: 0;
   }
   
   p {
-    font-size: 0.95rem;
+    font-size: 13px;
     line-height: 1.6;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.9;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.8;
   }
 `
 
 const Stats = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 `
 
 const StatItem = styled.div`
   text-align: center;
-  padding: 1.5rem;
-  background: ${({ theme }) => theme.tagBgColor || 'rgba(99, 102, 241, 0.1)'};
-  border-radius: 1rem;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    background: ${({ theme }) => theme.navHoverBg || 'rgba(102, 126, 234, 0.15)'};
-  }
+  padding: 16px;
+  background: ${({ theme }) => theme.tagBgColor};
+  border-radius: 4px;
   
   .number {
-    font-size: 2.5rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.5rem;
+    font-size: 28px;
+    font-weight: 700;
+    color: ${({ theme }) => theme.linkColor};
+    margin-bottom: 4px;
   }
   
   .label {
-    font-size: 0.9rem;
-    color: ${({ theme }) => theme.color || '#666'};
-    opacity: 0.8;
+    font-size: 12px;
+    color: ${({ theme }) => theme.color};
+    opacity: 0.7;
   }
 `
 
 const BackButton = styled.div`
-  margin-top: 3rem;
+  margin-top: 32px;
   text-align: center;
   
   a {
     display: inline-block;
-    padding: 0.75rem 2rem;
-    background: linear-gradient(135deg, ${({ theme }) => theme.linkColor || '#667eea'}, ${({ theme }) => theme.logoGradientColor || '#764ba2'});
+    padding: 8px 24px;
+    background: ${({ theme }) => theme.countBgColor};
     color: white;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-      color: white;
-    }
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  a:hover {
+    text-decoration: none;
+    opacity: 0.9;
   }
 `
 
 export default function About() {
   return (
-    <div className="card fade-in-up">
+    <div className="card">
       <Container>
         <PageHeader>
           <h1>关于我们</h1>
@@ -150,7 +126,7 @@ export default function About() {
         </PageHeader>
         
         <Section>
-          <h2>✨ 我们的愿景</h2>
+          <h2>我们的愿景</h2>
           <p>
             V2EX 是一个致力于连接创意工作者和开发者的社区平台。我们相信，
             通过分享知识、交流想法、协作创新，每一个人都能在这里找到属于自己的价值。
@@ -159,7 +135,7 @@ export default function About() {
         </Section>
         
         <Section>
-          <h2>🎯 核心价值观</h2>
+          <h2>核心价值观</h2>
           <Features>
             <FeatureCard>
               <h3>开放共享</h3>
@@ -177,7 +153,7 @@ export default function About() {
         </Section>
         
         <Section>
-          <h2>📊 社区数据</h2>
+          <h2>社区数据</h2>
           <Stats>
             <StatItem>
               <div className="number">50K+</div>
